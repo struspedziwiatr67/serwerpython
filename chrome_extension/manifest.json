@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Margonem CAPTCHA Solver CDP",
+  "version": "1.0.0",
+  "permissions": ["tabs", "debugger"],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "https://*.margonem.pl/*",
+    "https://margonem.pl/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.margonem.pl/*",
+        "https://margonem.pl/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
